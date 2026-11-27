@@ -1,0 +1,77 @@
+{
+  "upstream_mode": "gate",
+  "listen_port": 6800,
+  "http_port": 6801,
+  "self_id": 0,
+  "dedupe_ttl": 180,
+  "reconnect_ms": 3000,
+  "action_timeout_ms": 30000,
+  "audit_skip_meta": true,
+
+  "limits": {
+    "qqbot": { "per_sec": 20, "burst": 60 },
+    "astrbot": { "per_sec": 12, "burst": 36 }
+  },
+
+  "upstream": {
+    "url": "ws://snowluma:3001/",
+    "token": "<SNOWLUMA_WS_SERVERS_TOKEN>",
+    "note": "仅 tap 模式使用；gate 模式下网关在 :6800 监听，等协议端反向 WS 连进来"
+  },
+
+  "downstreams": [
+    {
+      "name": "qqbot",
+      "type": "ws",
+      "url": "ws://qqbot:6700",
+      "token": "<ONEBOT_ACCESS_TOKEN>",
+      "role": "Universal"
+    },
+    {
+      "name": "astrbot",
+      "type": "ws",
+      "url": "ws://astrbot:6199/ws",
+      "token": "<ONEBOT_ACCESS_TOKEN>",
+      "role": "Universal"
+    }
+  ],
+
+  "rules": [
+    {
+      "name": "心跳→全下游",
+      "when": { "post_type": "meta_event" },
+      "to": ["qqbot", "astrbot"],
+      "note": "AstrBot 靠 heartbeat 判活，收不到会认为适配器掉线"
+    },
+    {
+      "name": "私聊→astrbot",
+      "when": { "post_type": "message", "message_type": "private" },
+      "to": ["astrbot"],
+      "note": "实测 qqbot 私聊不产生任何发送，故私聊一律给 astrbot"
+    },
+    {
+      "name": "斜杠命令→qqbot",
+      "when": { "post_type": "message", "text_prefix": "/" },
+      "to": ["qqbot"]
+    },
+    {
+      "name": "白名单群闲聊→astrbot",
+      "when": {
+        "post_type": "message",
+        "message_type": "group",
+        "group_in": []
+      },
+      "to": ["astrbot"]
+    },
+    {
+      "name": "群通知→两边",
+      "when": { "post_type": "notice" },
+      "to": ["qqbot", "astrbot"]
+    },
+    {
+      "name": "兜底→astrbot",
+      "when": {},
+      "to": ["astrbot"]
+    }
+  ]
+}
