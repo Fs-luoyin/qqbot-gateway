@@ -21,7 +21,10 @@
 | 位置 | 说明 |
 |---|---|
 | `C:\Users\Administrator\Desktop\docker-snowluma-1.14.20.tar\docker-snowluma-1.14.20.tar` | **母本**（目录套同名文件，注意别只拷内层） |
+| `D:\qqbot-backup\snowluma\docker-snowluma-1.14.20.tar` | 异地盘副本，2026-11-28 复制后 sha256 校验一致 |
 | VPS Docker 本地镜像仓库 | `docker images` 里有 `72d9d31597df`，可 `docker save` 重新导出 |
+
+> ⚠️ 2026-11-28 实测：家里 NAS（hinas）**当前没有挂任何存储盘**（`/proc/mdstat` 为空、`/mnt/pool` 不存在、只剩 7G eMMC），**不要往它上面放归档**。等盘挂回来再把 D 盘那份同步过去。
 
 **恢复方式**
 
