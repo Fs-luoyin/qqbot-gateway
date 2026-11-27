@@ -2,6 +2,12 @@
 
 一个极薄的 OneBot v11 中间层：**正向节流分流，逆向原样透传**。
 
+> 仓库：https://github.com/Fs-luoyin/qqbot-gateway
+> 发布：https://github.com/Fs-luoyin/qqbot-gateway/releases/tag/v1.0.0
+> 配套协议端镜像（697 MB，`docker-snowluma-1.14.20.tar`）在同一次 Release 的附件里，
+> sha256 `402c68dcfe8b2a35101eab84892fbc2f3f909a658c13468f26f3d6bcbf7d2da7`。
+> 上游作者仓库已于 2026-11-09 转私有，此处留档。
+
 ## 解决什么问题
 
 协议端（NapCat / SnowLuma 等）的反向 WebSocket 是**扇出**的：一条事件会推给所有连着的消费者。
