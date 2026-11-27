@@ -5,3 +5,4 @@ __pycache__/
 *.py[cod]
 # 运行产物
 *.log
+dist/
